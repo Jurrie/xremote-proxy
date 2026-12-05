@@ -373,6 +373,7 @@
 						<phase>generate-resources</phase>
 						<configuration>
 							<outputDirectory>${project.build.directory}/</outputDirectory>
+							<escapeString>\</escapeString>
 							<resources>
 								<resource>
 									<directory>${project.basedir}</directory>
