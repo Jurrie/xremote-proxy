@@ -33,7 +33,6 @@ RUN /opt/java/openjdk/bin/jpackage \
   --license-file "/work/LICENSE" \
   --app-version "${project.version}" \
   --linux-deb-maintainer "${project.developers[0].email}" \
-  --linux-package-deps "libsystemd0" \
   --description "${project.description}" \
   --main-jar "${project.build.finalName}.jar" \
   --input "/work/jpackage-input" \
