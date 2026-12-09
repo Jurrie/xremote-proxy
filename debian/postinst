@@ -35,8 +35,9 @@ esac
 
 # This part is based on what is normally automatically added by dh_installsystemd
 if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
-	# Move the systemd unit file to the correct position. JPackage doesn't seem to have a way to get this unit file in the correct place inside the .deb, so we must move it here.
-	mv /opt/xremote-proxy/lib/app/xremote-proxy.service /lib/systemd/system/
+	# Copy the systemd unit file to the correct position. JPackage doesn't seem to have a way to get this unit file in the correct place inside the .deb.
+	# Copy, not move: postinst can run more than once (dpkg-reconfigure, error recovery), and a moved file is gone the second time.
+	cp /opt/xremote-proxy/lib/app/xremote-proxy.service /lib/systemd/system/
 
 	# This will only remove masks created by d-s-h on package removal.
 	deb-systemd-helper unmask 'xremote-proxy.service' >/dev/null || true
